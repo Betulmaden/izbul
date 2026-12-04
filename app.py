@@ -13,6 +13,7 @@ from ui.components import (
     for_display,
     get_orientation,
     render_ela_section,
+    render_ela_guide,
     render_footer,
     render_observations,
     render_summary,
@@ -82,6 +83,7 @@ with tab_summary:
 with tab_details:
     render_observations(report)
 with tab_ela:
+    render_ela_guide()
     render_ela_section(
         for_display(image, orientation),
         for_display(ela_result.heatmap, orientation),

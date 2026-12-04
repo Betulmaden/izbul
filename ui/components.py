@@ -124,3 +124,42 @@ def render_observations(report: Report) -> None:
     """Details tab: everything that was found about the file."""
     st.subheader("Neler bulundu?")
     st.markdown("\n".join(f"- {item}" for item in report.observations))
+
+
+def render_summary(report: Report) -> None:
+    """Summary tab: headline, then limits and tips in bordered cards."""
+    icon = _LEVEL_ICONS.get(report.verdict_level, "🔍")
+    box = st.info if report.verdict_level == "clear" else st.warning
+    box(f"**{report.headline}**", icon=icon)
+
+    left, right = st.columns(2)
+    with left.container(border=True):
+        st.markdown("#### ⚖️ Bu sonucun sınırları")
+        st.markdown("\n".join(f"- {item}" for item in report.limitations))
+    with right.container(border=True):
+        st.markdown("#### 🧭 Ne yapabilirsiniz?")
+        st.markdown("\n".join(f"- {item}" for item in report.tips))
+
+
+def render_observations(report: Report) -> None:
+    """Details tab: everything that was found, in a bordered card."""
+    with st.container(border=True):
+        st.markdown("#### 🗂️ Neler bulundu?")
+        st.markdown("\n".join(f"- {item}" for item in report.observations))
+
+
+def render_ela_guide() -> None:
+    """Short reading guide shown above the ELA map."""
+    left, right = st.columns(2)
+    with left.container(border=True):
+        st.markdown("**🔎 Dikkat edilecekler**")
+        st.markdown(
+            "- Çevresinden belirgin farklı, geniş ve düzgün yamalar\n"
+            "- Doğal bir kenar ya da dokuya denk gelmeyen parlak alanlar"
+        )
+    with right.container(border=True):
+        st.markdown("**✋ Tek başına anlam taşımaz**")
+        st.markdown(
+            "- Yazılar, keskin kenarlar ve dokulu yüzeyler parlak çıkar\n"
+            "- Küçültülmüş veya defalarca paylaşılmış görsellerde harita karmaşık görünür"
+        )
