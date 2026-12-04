@@ -31,6 +31,11 @@ def test_auto_scale_makes_brightest_pixel_full():
     assert np.asarray(result.heatmap).max() == 255
 
 
+def test_auto_scale_is_at_least_as_strong_as_max_based_scale():
+    result = run_ela(_noise_image("JPEG"))
+    assert result.scale >= 255 / result.max_diff
+
+
 def test_manual_scale_is_respected():
     result = run_ela(_noise_image("JPEG"), scale=1.0)
     assert result.scale == 1.0
@@ -43,9 +48,16 @@ def test_quality_changes_the_result():
     assert low.mean_diff != high.mean_diff
 
 
-def test_bright_ratio_is_between_zero_and_one():
+def test_strong_diff_ratio_is_between_zero_and_one():
     result = run_ela(_noise_image("JPEG"))
-    assert 0.0 <= result.bright_ratio <= 1.0
+    assert 0.0 <= result.strong_diff_ratio <= 1.0
+
+
+def test_strong_diff_ratio_does_not_depend_on_scale():
+    image = _noise_image("JPEG")
+    low = run_ela(image, scale=1.0)
+    high = run_ela(image, scale=10.0)
+    assert low.strong_diff_ratio == high.strong_diff_ratio
 
 
 def test_non_jpeg_gets_a_notice():
