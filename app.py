@@ -14,7 +14,8 @@ from ui.components import (
     get_orientation,
     render_ela_section,
     render_footer,
-    render_report,
+    render_observations,
+    render_summary,
     render_welcome,
 )
 
@@ -71,13 +72,20 @@ except Exception:
     st.stop()
 
 report = interpret(findings + ela_findings)
-render_report(report)
-
 orientation = get_orientation(image)
-render_ela_section(
-    for_display(image, orientation),
-    for_display(ela_result.heatmap, orientation),
-    ela_result,
+
+tab_summary, tab_details, tab_ela = st.tabs(
+    ["📋 Özet", "🗂️ Üst veri ve profil", "🗺️ Sıkıştırma haritası"]
 )
+with tab_summary:
+    render_summary(report)
+with tab_details:
+    render_observations(report)
+with tab_ela:
+    render_ela_section(
+        for_display(image, orientation),
+        for_display(ela_result.heatmap, orientation),
+        ela_result,
+    )
 
 render_footer()

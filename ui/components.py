@@ -105,3 +105,22 @@ def render_footer() -> None:
         "İzbul ipucu verir, kanıt sunmaz. Önemli bir karar vermeden önce görselin "
         "kaynağını ve bağlamını mutlaka başka yollarla da doğrulayın."
     )
+
+
+def render_summary(report: Report) -> None:
+    """Summary tab: headline, limits and tips (no observation list)."""
+    icon = _LEVEL_ICONS.get(report.verdict_level, "🔍")
+    box = st.info if report.verdict_level == "clear" else st.warning
+    box(f"**{report.headline}**", icon=icon)
+
+    st.subheader("Bu sonucun sınırları")
+    st.markdown("\n".join(f"- {item}" for item in report.limitations))
+
+    st.subheader("Ne yapabilirsiniz?")
+    st.markdown("\n".join(f"- {item}" for item in report.tips))
+
+
+def render_observations(report: Report) -> None:
+    """Details tab: everything that was found about the file."""
+    st.subheader("Neler bulundu?")
+    st.markdown("\n".join(f"- {item}" for item in report.observations))
