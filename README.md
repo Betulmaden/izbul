@@ -6,7 +6,7 @@
 
 > ⚠️ **İzbul kesin hüküm vermez.** "Bu görsel sahte" veya "bu görsel gerçek" demez. Yalnızca ipuçlarını ve yöntemin sınırlarını gösterir.
 
-🔗 **Canlı demo:** _(yayınlandıktan sonra eklenecek)_
+🔗 **Canlı demo:** [https://omjigi9f9883q6ogzr2zfh.streamlit.app](https://omjigi9f9883q6ogzr2zfh.streamlit.app)
 
 ![İzbul ekran görüntüsü](docs/screenshot.png)
 
