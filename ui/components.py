@@ -71,3 +71,37 @@ def render_ela_section(original_view: Image.Image, heatmap_view: Image.Image, re
         "Yan paneldeki parlaklık ayarı yalnızca haritanın görünümünü değiştirir, "
         "ölçülen sonuçları değiştirmez."
     )
+
+
+def render_welcome(expanded: bool) -> None:
+    """Explain what the app does. Open before an upload, collapsed after."""
+    with st.expander("Nasıl çalışır?", expanded=expanded):
+        columns = st.columns(3)
+        steps = (
+            ("1️⃣ Yükleyin", "JPG, PNG veya WEBP biçiminde bir görsel seçin."),
+            ("2️⃣ İnceleyin", "İzbul görselin teknik izlerine bakar: üst veri ve sıkıştırma farkları."),
+            ("3️⃣ Sonucu okuyun", "Bulgular sade Türkçe ile, sınırlılıklarıyla birlikte açıklanır."),
+        )
+        for column, (title, text) in zip(columns, steps):
+            with column.container(border=True):
+                st.markdown(f"**{title}**")
+                st.write(text)
+
+        st.markdown(
+            "**İzbul neye bakar?** Boyut ve renk bilgisi, kamera ve yazılım kayıtları, "
+            "konum bilgisinin varlığı, yapay zekâ araçlarına ait izler ve görselin "
+            "yeniden sıkıştırıldığında nasıl değiştiği."
+        )
+        st.markdown(
+            "**İzbul ne yapmaz?** \"Sahte\" ya da \"gerçek\" demez. Yalnızca ipuçlarını "
+            "gösterir, karar size aittir."
+        )
+
+
+def render_footer() -> None:
+    """Closing note shown on every page state."""
+    st.divider()
+    st.caption(
+        "İzbul ipucu verir, kanıt sunmaz. Önemli bir karar vermeden önce görselin "
+        "kaynağını ve bağlamını mutlaka başka yollarla da doğrulayın."
+    )

@@ -9,7 +9,14 @@ from src.ela_analyzer import analyze_ela
 from src.image_profile import analyze_profile
 from src.interpreter import interpret
 from src.metadata_analyzer import analyze_metadata
-from ui.components import for_display, get_orientation, render_ela_section, render_report
+from ui.components import (
+    for_display,
+    get_orientation,
+    render_ela_section,
+    render_footer,
+    render_report,
+    render_welcome,
+)
 
 st.set_page_config(page_title="İzbul", page_icon="🔍", layout="wide")
 
@@ -36,14 +43,17 @@ scale = None if auto_scale else float(manual_scale)
 # --- Main page ---
 st.title("🔍 İzbul")
 st.caption("Görsel güvenilirlik ve dijital iz inceleme aracı")
-st.write(
-    "Bir görsel yükleyin. İzbul görseldeki teknik izleri inceler ve bulguları "
-    "sade bir dille açıklar. **Kesin hüküm vermez**, yalnızca ipuçlarını gösterir."
-)
+
+# Reserve the spot now; fill it after we know whether a file was uploaded.
+welcome_area = st.container()
 
 uploaded = st.file_uploader("Görsel seçin (JPG, PNG veya WEBP)", type=["jpg", "jpeg", "png", "webp"])
+
+with welcome_area:
+    render_welcome(expanded=uploaded is None)
+
 if uploaded is None:
-    st.info("Başlamak için bir görsel yükleyin.")
+    render_footer()
     st.stop()
 
 data = uploaded.getvalue()
@@ -69,3 +79,5 @@ render_ela_section(
     for_display(ela_result.heatmap, orientation),
     ela_result,
 )
+
+render_footer()
