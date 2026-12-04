@@ -25,3 +25,14 @@ class Finding:
     code: str                        # e.g. "NO_EXIF"
     severity: Severity = Severity.INFO
     data: dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass
+class Report:
+    """Plain-language summary shown to the user."""
+
+    verdict_level: str                                      # "clear" | "notice" | "warning"
+    headline: str                                           # one-sentence overall result
+    observations: list[str] = field(default_factory=list)   # what was found
+    limitations: list[str] = field(default_factory=list)    # what the tool cannot tell
+    tips: list[str] = field(default_factory=list)           # what the user should check
