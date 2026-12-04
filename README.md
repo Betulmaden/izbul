@@ -8,6 +8,8 @@
 
 🔗 **Canlı demo:** _(yayınlandıktan sonra eklenecek)_
 
+![İzbul ekran görüntüsü](docs/screenshot.png)
+
 ## Özellikler
 
 - **Temel profil:** Çözünürlük, dosya boyutu, renk modu ve format bilgisi (JPG, PNG, WEBP)
