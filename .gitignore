@@ -1,0 +1,17 @@
+# Sanal ortam
+venv/
+.venv/
+
+# Python önbellek dosyaları
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Test ve araç önbellekleri
+.pytest_cache/
+
+# IDE ayarları
+.vscode/
+.idea/
