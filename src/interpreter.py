@@ -10,7 +10,7 @@ from src.models import Finding, Report, Severity
 ELA_STRONG_RATIO_NOTICE = 0.02
 
 HEADLINES = {
-    "clear": "Bu analizde belirgin bir düzenleme izi bulunamadı.",
+    "clear": "Bu analizde belirgin bir düzenleme izi bulunamadı. Bu, görselin değiştirilmediği anlamına gelmez.",
     "notice": "Dikkat edilmesi gereken bazı ipuçları var.",
     "warning": "Görselin kökeniyle ilgili güçlü ipuçları bulundu.",
 }

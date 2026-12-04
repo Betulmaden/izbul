@@ -1,0 +1,73 @@
+"""Streamlit building blocks. No analysis logic lives here."""
+
+import streamlit as st
+from PIL import Image
+
+from src.ela_analyzer import ELAResult
+from src.models import Report
+
+# EXIF orientation value -> the transpose that makes the photo upright.
+_TRANSPOSE = {
+    2: Image.Transpose.FLIP_LEFT_RIGHT,
+    3: Image.Transpose.ROTATE_180,
+    4: Image.Transpose.FLIP_TOP_BOTTOM,
+    5: Image.Transpose.TRANSPOSE,
+    6: Image.Transpose.ROTATE_270,
+    7: Image.Transpose.TRANSVERSE,
+    8: Image.Transpose.ROTATE_90,
+}
+
+# Blue (not green) for "clear": green would read as "approved".
+_LEVEL_ICONS = {"clear": "🔍", "notice": "⚠️", "warning": "🚩"}
+
+
+def get_orientation(image: Image.Image) -> int:
+    """EXIF orientation of the image (1 = already upright)."""
+    return image.getexif().get(0x0112, 1)
+
+
+def for_display(image: Image.Image, orientation: int, max_side: int = 1600) -> Image.Image:
+    """Return an upright, screen-sized copy. The original is never changed."""
+    method = _TRANSPOSE.get(orientation)
+    shown = image.transpose(method) if method else image.copy()
+    if shown.mode not in ("RGB", "RGBA", "L"):
+        shown = shown.convert("RGB")
+    shown.thumbnail((max_side, max_side))
+    return shown
+
+
+def render_report(report: Report) -> None:
+    """Draw the plain-language result card."""
+    icon = _LEVEL_ICONS.get(report.verdict_level, "🔍")
+    box = st.info if report.verdict_level == "clear" else st.warning
+    box(f"**{report.headline}**", icon=icon)
+
+    st.subheader("Neler bulundu?")
+    st.markdown("\n".join(f"- {item}" for item in report.observations))
+
+    with st.expander("Bu sonucun sınırları (lütfen okuyun)", expanded=True):
+        st.markdown("\n".join(f"- {item}" for item in report.limitations))
+
+    with st.expander("Ne yapabilirsiniz?"):
+        st.markdown("\n".join(f"- {item}" for item in report.tips))
+
+
+def render_ela_section(original_view: Image.Image, heatmap_view: Image.Image, result: ELAResult) -> None:
+    """Show the original next to its compression-difference map."""
+    st.subheader("Sıkıştırma farkı haritası (ELA)")
+    left, right = st.columns(2)
+    with left:
+        st.caption("Yüklenen görsel")
+        st.image(original_view, width="stretch")
+    with right:
+        st.caption(f"Fark haritası (kalite: %{result.quality}, parlaklık çarpanı: {result.scale:.1f})")
+        st.image(heatmap_view, width="stretch")
+
+    st.markdown(
+        "**Haritayı nasıl okumalı?** Parlak bölgeler, görsel yeniden sıkıştırıldığında "
+        "daha çok değişen yerlerdir. Yazılar, keskin kenarlar ve dokulu yüzeyler "
+        "düzenlenmemiş görsellerde de parlak çıkar. Dikkat edilecek şey, çevresiyle "
+        "uyumsuz görünen ve doğal bir kenar ya da dokuya denk gelmeyen geniş yamalardır. "
+        "Yan paneldeki parlaklık ayarı yalnızca haritanın görünümünü değiştirir, "
+        "ölçülen sonuçları değiştirmez."
+    )
